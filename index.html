@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Player Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }.container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 350px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.qr {
+  text-align: center;
+  margin-top: 15px;
+}
+
+img {
+  max-width: 100px;
+}
+
+.data-list {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <h2>Cricket Player Form</h2>  <form id="playerForm">
+    <label>Full Name</label>
+    <input type="text" id="name" required><label>Photo</label>
+<input type="file" id="photo" accept="image/*" required>
+
+<label>Contact Number</label>
+<input type="tel" id="contact" required>
+
+<label>Payment Screenshot</label>
+<input type="file" id="payment" accept="image/*" required>
+
+<div class="qr">
+  <p>Scan & Pay</p>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=PAYMENT_LINK" alt="QR Code">
+</div>
+
+<button type="submit">Submit</button>
+
+  </form>  <div class="data-list" id="dataList"></div>
+</div><script>
+  const form = document.getElementById('playerForm');
+  const dataList = document.getElementById('dataList');
+
+  let players = [];
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const contact = document.getElementById('contact').value;
+
+    const player = { name, contact };
+    players.push(player);
+
+    displayData();
+    form.reset();
+  });
+
+  function displayData() {
+    dataList.innerHTML = '<h3>Submitted Players:</h3>';
+
+    players.forEach((p, index) => {
+      dataList.innerHTML += `<p>${index + 1}. ${p.name} - ${p.contact}</p>`;
+    });
+  }
+</script></body>
+</html>
